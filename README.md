@@ -1,0 +1,30 @@
+## 使用方法
+
+```
+python src/main.py -u <giturl> -t <token> -k <keyword> [-p <project-id>] [-g <group-id>] [-o <output-file>]
+
+```
+
+- `-u`：GitLab的地址
+- `-t`：GitLab认证token
+- `-k`：检索的关键字
+- `-p`：GitLab项目ID（可选）
+- `-g`：GitLab组ID（可选）
+- `-o`：输出Excel文件名称（可选）
+- `-h`：查看帮助信息
+
+## gitlab 认证 token
+
+需要授予read_api 权限
+
+![描述](./images/token.png)
+
+## 解除gitlab查询速率限制
+
+ 管理中心 -- 设置 -- 网络 -- 搜索速率限制 
+
+![描述](./images/speed_limit.png)
+
+## 项目参考
+
+https://github.com/eryajf/gitlabCodeSearch
