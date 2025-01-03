@@ -8,9 +8,9 @@ python main.py -u <giturl> -t <token> -k <keyword> [-p <project-id>] [-g <group-
 - `-u`：GitLab的地址
 - `-t`：GitLab认证token
 - `-k`：检索的关键字
-- `-p`：GitLab项目ID（可选）
-- `-g`：GitLab组ID（可选）
-- `-o`：输出Excel文件名称（可选）
+- `-p`：GitLab项目ID，不指定搜索全局（可选）
+- `-g`：GitLab组ID，不指定搜索全局（可选）
+- `-o`：输出Excel文件名称，不指定控制台输出（可选）
 - `-h`：查看帮助信息
 
 
