@@ -84,7 +84,7 @@ class GitLabClient:
 
         while True:
             url = f"https://{self.giturl}/api/v4/groups"
-            params = {"page": page, "per_page": 50}
+            params = {"page": page, "per_page": 50, "owned": True}
             response = requests.get(url, headers=self.headers, params=params)
             response.raise_for_status()
             group_page = response.json()
