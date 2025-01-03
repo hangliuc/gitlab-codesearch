@@ -41,6 +41,7 @@ def process_results(client, results, args):
         project_details = client.get_project_details(result['project_id'])
         if args.output:
             excel_exporter.write_excel_data(result, project_details, keyword=args.keyword, file_name=args.output)
+            print(f"Data successfully written to excel.")
         else:
             print(f"关键字: {args.keyword}")
             print(f"项目ID:{result['project_id']}")
