@@ -44,13 +44,12 @@ def process_results(client, results, args):
             print(f"Data successfully written to excel.")
         else:
             print(f"关键字: {args.keyword}")
-            print(f"项目ID:{result['project_id']}")
+            print(f"项目ID: {result['project_id']}")
             print(f"项目名称: {project_details['path']}")
             print(f"文件所在路径: {project_details['web_url']}/-/blob/master/{result['path']}")
             print(f"项目地址: {project_details['web_url']}")
             print(f"文件名称: {result['path']}")
-            print(f"具体信息: {result['data']}")
-            print("{:=^50s}".format("Split Line"))
+            print('-' * 100)
 
 def main():
     args = parse_arguments()
