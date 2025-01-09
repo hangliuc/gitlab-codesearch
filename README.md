@@ -13,7 +13,7 @@ python main.py -u <giturl> -t <token> -k <keyword> [-p <project-id>] [-g <group-
 - `-o`：输出Excel文件名称，不指定控制台输出（可选）
 - `-h`：查看帮助信息
 
-
+⚠️ 默认搜索主分支（master、main...）
 
 ## gitlab 认证 token
 
