@@ -41,7 +41,6 @@ def process_results(client, results, args):
         project_details = client.get_project_details(result['project_id'])
         if args.output:
             excel_exporter.write_excel_data(result, project_details, keyword=args.keyword, file_name=args.output)
-            print(f"Data successfully written to excel.")
         else:
             print(f"关键字: {args.keyword}")
             print(f"项目ID: {result['project_id']}")
@@ -50,6 +49,9 @@ def process_results(client, results, args):
             print(f"项目地址: {project_details['web_url']}")
             print(f"文件名称: {result['path']}")
             print('-' * 100)
+
+    if args.output:
+        print(f"数据已经写入Excel文件: {args.output}")
 
 def main():
     args = parse_arguments()
