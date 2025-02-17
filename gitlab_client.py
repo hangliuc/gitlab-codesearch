@@ -37,7 +37,7 @@ class GitLabClient:
         except Exception as e:
             return self.handle_request_exceptions(e, project_id)
     
-    def search_in_group(self, group_id, keyword):
+    def search_in_group(self, group_id, keyword): 
         results = []
         self.logger.info(f"Searching in group {group_id} for keyword '{keyword}'")
         self._search_in_group_recursive(group_id, keyword, results)
@@ -56,7 +56,6 @@ class GitLabClient:
             except Exception as e:
                 return self.handle_request_exceptions(e, group_id)
                 
-
             if not projects:
                 break
 

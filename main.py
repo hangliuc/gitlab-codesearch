@@ -3,6 +3,7 @@ import excel_exporter as excel_exporter
 from gitlab_client import GitLabClient
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from logger import Logger 
+import time
 
 logger = Logger("Main")
 
@@ -45,9 +46,10 @@ def process_results(client, results, args):
             print(f"关键字: {args.keyword}")
             print(f"项目ID: {result['project_id']}")
             print(f"项目名称: {project_details['path']}")
-            print(f"文件所在路径: {project_details['web_url']}/-/blob/master/{result['path']}")
             print(f"项目地址: {project_details['web_url']}")
             print(f"文件名称: {result['path']}")
+            print(f"代码具体地址: {project_details['web_url']}/-/blob/master/{result['path']}#L{result['startline'] + 2}")
+            print(f"代码片段: {result['data']}")
             print('-' * 100)
 
     if args.output:
@@ -59,5 +61,5 @@ def main():
     results = search_gitlab(client, args)
     process_results(client, results, args)
 
-if __name__ == "__main__":
+if __name__ == "__main__":  
     main()

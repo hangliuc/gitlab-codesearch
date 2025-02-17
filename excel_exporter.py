@@ -13,11 +13,12 @@ def write_excel_data(result, project_details, keyword, file_name):
     else:
         wb = Workbook()
         ws = wb.active
-        ws.append(["关键字", "项目ID", "项目名称", "文件所在路径", "项目地址", "文件名称", "具体信息"])
+        ws.append(["关键字", "项目ID", "项目名称", "项目地址", "文件名称","代码具体地址", "具体信息"])
         logger.info(f"File {file_name} does not exist. Creating a new workbook.")
 
-    ws.append([keyword, result['project_id'], project_details['path'], f"{project_details['web_url']}/-/blob/master/{result['path']}",
-                project_details['web_url'], result['path'], result['data']])
+    ws.append([keyword, result['project_id'], project_details['path'], project_details['web_url'], result['path'],
+               f"{project_details['web_url']}/-/blob/master/{result['path']}#L{result['startline'] + 2}",
+                result['data']])
     
     wb.save(file_name)
     logger.info(f"Data successfully written to {file_name}.")
