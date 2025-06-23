@@ -1,35 +1,40 @@
+# GitLab代码关键字搜索工具
+
+这是一个用于在GitLab项目中搜索特定关键字的命令行工具，可以帮助开发人员快速定位代码中的敏感信息、特定功能实现或进行代码审计。
+
+## 功能特点
+
+- 可以按组或项目维度进行搜索
+- 支持搜索单个关键字，多个关键字
+- 显示匹配的文件项目ID、项目名、项目路径、定位代码行号及代码片段
+- 支持将结果导出为Excel、CSV或JSON格式
+- 支持指定搜索分支
+- 纯requests库实现，不依赖python-gitlab
+
+
 ## 使用方法
 
-```
-python main.py -u <giturl> -t <token> -k <keyword> [-p <project-id>] [-g <group-id>] [-o <output-file>]
+### 基本用法
 
-```
+按组搜索关键字：
+python -m main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password"
+按项目搜索关键字：
+python -m main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
+### 导出结果
 
-- `-u`：GitLab的地址
-- `-t`：GitLab认证token
-- `-k`：检索的关键字
-- `-p`：GitLab项目ID，不指定搜索全局（可选）
-- `-g`：GitLab组ID，不指定搜索全局（可选）
-- `-o`：输出Excel文件名称，不指定控制台输出（可选）
-- `-h`：查看帮助信息
+将结果导出为Excel文件：
+python -m main.py --url https://gitlab.com --token YOUR_API_TOKEN --group 12345 --keyword "password" --output results.xlsx
+支持的导出格式有：`.xlsx`（Excel）、`.csv`（CSV）、`.json`（JSON）
 
-⚠️ 默认搜索主分支（master、main...）
+## 注意事项
 
-## gitlab 认证 token
+- 搜索大量项目可能需要较长时间
+- 默认搜索主分支（通常是master）
+- 确保你的API Token需要有redis_api 权限
+- 频繁的API请求可能会触发GitLab的速率限制
 
-需要授予read_api 权限
-
-![描述](./images/token.png)
-
-
-
-
-## 解除gitlab查询速率限制
+## 解除API 速率限制
 
  管理中心 -- 设置 -- 网络 -- 搜索速率限制 
 
 ![描述](./images/speed_limit.png)
-
-## 项目参考
-
-https://github.com/eryajf/gitlabCodeSearch
