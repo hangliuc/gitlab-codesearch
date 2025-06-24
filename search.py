@@ -9,12 +9,15 @@ class GitLabSearchTool:
         self.branch = branch
         self.verbose = verbose
         self.headers = {"PRIVATE-TOKEN": token}
-        
+
+        self._verify_connection()
+
+    def _verify_connection(self) -> None:
         try:
             response = requests.get(f"{self.base_url}/user", headers=self.headers)
             response.raise_for_status()
             if self.verbose:
-                print(f"成功连接到GitLab: {gitlab_url}")
+                print(f"成功连接到GitLab: {self.base_url}")
         except requests.exceptions.RequestException as e:
             print(f"认证失败: {e}")
             raise
