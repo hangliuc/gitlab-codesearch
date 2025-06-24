@@ -23,29 +23,36 @@ class GitLabSearchTool:
             raise
 
     def search_in_project(self, project_id: int, keyword: str) -> List[Dict[str, Any]]:
+        search_results = self._execute_project_search(project_id, keyword)
+        project_details = self._get_project_details(project_id)
+        return self._format_search_results(search_results, project_details, keyword)
+    
+    def _execute_project_search(self, project_id: int, keyword: str) -> List[Dict[str, Any]]:
         url = f"{self.base_url}/projects/{project_id}/search"
-        params = {"scope": "blobs", "search": keyword}
+        params = {"scope": "blobs", "search": keyword, "ref": self.branch}
         response = requests.get(url, headers=self.headers, params=params)
         response.raise_for_status()
-        
-        results = []
-        for item in response.json():
-            results.append({
-                "keyword": keyword,
-                "project_id": project_id,
-                "project_name": self._get_project_details(project_id)['name'],
-                "project_path": self._get_project_details(project_id)['web_url'],
-                "keyword_line": f"{self._get_project_details(project_id)['web_url']}/-/blob/{self.branch}/{item['path']}#L{item['startline'] + 2}",
-                "keyword_data": item['data']
-            })
-            
-        return results
-        
+        return response.json()
+    
     def _get_project_details(self, project_id: int) -> Dict[str, Any]:
         url = f"{self.base_url}/projects/{project_id}"
         response = requests.get(url, headers=self.headers)
         response.raise_for_status()
         return response.json()
+    
+    def _format_search_results(self, search_results: List[Dict[str, Any]], 
+                              project_details: Dict[str, Any], keyword: str) -> List[Dict[str, Any]]:
+        formatted = []
+        for item in search_results:
+            formatted.append({
+                "keyword": keyword,
+                "project_id": project_details["id"],
+                "project_name": project_details["name"],
+                "project_path": project_details["web_url"],
+                "keyword_line": f"{project_details['web_url']}/-/blob/{self.branch}/{item['path']}#L{item['startline'] + 2}",
+                "keyword_data": item["data"]
+            })
+        return formatted
     
     def search_in_group(self, group_id: int, keyword: str) -> List[Dict[str, Any]]:
         results = []
