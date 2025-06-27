@@ -18,6 +18,7 @@
 
 按组搜索关键字：
 python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password"
+
 按项目搜索关键字：
 python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
 ### 导出结果
