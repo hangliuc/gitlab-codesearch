@@ -17,13 +17,13 @@
 ### 基本用法
 
 按组搜索关键字：
-python -m main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password"
+python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password"
 按项目搜索关键字：
-python -m main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
+python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
 ### 导出结果
 
 将结果导出为Excel文件：
-python -m main.py --url https://gitlab.com --token YOUR_API_TOKEN --group 12345 --keyword "password" --output results.xlsx
+python3  main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password" --output results.xlsx
 支持的导出格式有：`.xlsx`（Excel）、`.csv`（CSV）、`.json`（JSON）
 
 ## 注意事项
