@@ -5,7 +5,7 @@ from output import OutputHandler
 def main():
     parser = argparse.ArgumentParser(description='GitLab代码关键字搜索工具')
 
-    parser.add_argument('-u', '--url', required=True, help='GitLab服务器URL')
+    parser.add_argument('-u', '--url', required=True, default='https://git.ushareit.me', help='GitLab服务器URL')
     parser.add_argument('-t', '--token', required=True, help='GitLab API Token')
     parser.add_argument('-k', '--keywords', required=True, nargs='+', help='要搜索的关键字列表')
     parser.add_argument('-g', '--group', help='按组搜索')
