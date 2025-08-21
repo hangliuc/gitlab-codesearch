@@ -23,6 +23,9 @@ class GitLabSearchTool:
             raise
 
     def search_in_project(self, project_id: int, keyword: str) -> List[Dict[str, Any]]:
+        """
+        搜索指定项目的当前分支（self.branch）下的关键字。
+        """
         search_results = self._execute_project_search(project_id, keyword)
         project_details = self._get_project_details(project_id)
         return self._format_search_results(search_results, project_details, keyword)
@@ -55,14 +58,15 @@ class GitLabSearchTool:
         return formatted
     
     def search_in_group(self, group_id: int, keyword: str) -> List[Dict[str, Any]]:
+        """
+        搜索指定分组下所有项目的当前分支（self.branch）下的关键字。
+        """
         results = []
-        
         projects = self._get_group_projects(group_id)
         for project in projects:
             if self.verbose:
                 print(f"正在搜索项目 {project['name']} ({project['id']}) 中的关键字 '{keyword}'")
             results.extend(self.search_in_project(project['id'], keyword))
-        
         return results
     
     def _get_group_projects(self, group_id: int) -> List[Dict[str, Any]]:
