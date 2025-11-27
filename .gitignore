@@ -1,1 +1,9 @@
 env/
+
+# Python
+__pycache__/
+
+# Output results
+*.xlsx
+*.csv
+*.json
