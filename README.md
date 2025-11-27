@@ -17,25 +17,26 @@
 ### 基本用法
 
 按组搜索关键字：
-python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password"
+python3 main.py --url https://xxx --token YOUR_API_TOKEN --group 12345 --keyword "password"
 
 按项目搜索关键字：
-python3 main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
+python3 main.py --url https://xxx --token YOUR_API_TOKEN --project 67890 --keyword "api_key"
+
 ### 导出结果
 
 将结果导出为Excel文件：
-python3  main.py --url https://git.ushareit.me --token YOUR_API_TOKEN --group 12345 --keyword "password" --output results.xlsx
+python3  main.py --url https://xxx --token YOUR_API_TOKEN --group 12345 --keyword "password" --output results.xlsx
 支持的导出格式有：`.xlsx`（Excel）、`.csv`（CSV）、`.json`（JSON）
 
 ## 注意事项
 
 - 搜索大量项目可能需要较长时间
-- 默认搜索主分支（通常是master）
+- 默认搜索主分支(通常是master/main)
 - 确保你的API Token需要有redis_api 权限
 - 频繁的API请求可能会触发GitLab的速率限制
 
 ## 解除API 速率限制
 
- 管理中心 -- 设置 -- 网络 -- 搜索速率限制 
+默认情况下，GitLab对API请求进行速率限制。如果需要解除速率限制，需要在GitLab管理中心进行配置。
 
 ![描述](./images/speed_limit.png)
