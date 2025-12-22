@@ -15,7 +15,7 @@
 在运行工具前，请确保安装以下 Python 第三方库：
 
 ```python
-pip install requests pandas openpyxl rich tqdm tenacity
+pip3 install -r requirements.txt
 ```
 
 ## 🚀 使用方法
