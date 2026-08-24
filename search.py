@@ -4,6 +4,15 @@ from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from rich.console import Console
+from rich.progress import (
+    BarColumn,
+    Progress,
+    SpinnerColumn,
+    TaskProgressColumn,
+    TextColumn,
+    TimeRemainingColumn,
+)
 
 @dataclass
 class SearchResult:
@@ -25,6 +34,7 @@ class GitLabSearchTool:
         self.branch = branch
         self.verbose = verbose
         self.project_cache = {}
+        self.console = Console()
 
     @staticmethod
     def _normalize_gitlab_url(gitlab_url: str) -> str:
@@ -97,19 +107,49 @@ class GitLabSearchTool:
     def search_in_group(self, group_id: int, keywords: List[str]) -> List[SearchResult]:
         """并发搜索分组下所有项目"""
         all_results = []
-        projects = self._get_group_projects(group_id)
-        
-        # 使用线程池并发执行搜索任务
-        with ThreadPoolExecutor(max_workers=10) as executor:
-            future_to_task = {}
+        progress_columns = [
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            BarColumn(),
+            TaskProgressColumn(),
+            TimeRemainingColumn(),
+        ]
+        with Progress(*progress_columns, console=self.console) as progress:
+            task_id = progress.add_task(
+                f"正在获取分组 {group_id} · {self.branch} 的项目列表", total=None
+            )
+            projects = self._get_group_projects(group_id)
+            total_tasks = len(projects) * len(keywords)
+            progress.update(
+                task_id,
+                description=(
+                    f"搜索分组 {group_id} · {self.branch}（{len(projects)} 个项目）"
+                ),
+                total=total_tasks,
+                completed=0,
+            )
 
-            for p in projects:
-                for kw in keywords:
-                    future = executor.submit(self.search_in_project, p['id'], kw)
-                    future_to_task[future] = (p['name'], kw)
+            # 使用线程池并发执行搜索任务；主线程在每个任务完成后更新进度。
+            with ThreadPoolExecutor(max_workers=10) as executor:
+                future_to_task = {}
 
-            for future in as_completed(future_to_task):
-                all_results.extend(future.result())
+                for p in projects:
+                    for kw in keywords:
+                        future = executor.submit(self.search_in_project, p['id'], kw)
+                        future_to_task[future] = (p['name'], kw)
+
+                for future in as_completed(future_to_task):
+                    project_name, keyword = future_to_task[future]
+                    try:
+                        all_results.extend(future.result())
+                    except Exception as exc:
+                        # 单个任务异常不应中断整个分组扫描。
+                        if self.verbose:
+                            self.console.print(
+                                f"[yellow]项目 {project_name} 搜索 {keyword!r} 失败: {exc}[/yellow]"
+                            )
+                    finally:
+                        progress.update(task_id, advance=1)
         return all_results
 
     def _get_group_projects(self, group_id: int) -> List[Dict]:
