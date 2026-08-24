@@ -14,29 +14,31 @@
 
 在运行工具前，请确保安装以下 Python 第三方库：
 
-```python
-pip3 install -r requirements.txt
+```bash
+pip3 install .
 ```
+
+开发时可使用 `pip3 install -e .`；依赖和命令行入口统一由 `pyproject.toml` 管理。
 
 ## 🚀 使用方法
 
 ### 1. 按组搜索 (最常用)
 搜索指定分组（Group）及其所有子组下项目的 `master` 和 `main` 分支：
 ```bash
-python main.py -u https://gitlab.example.com -t YOUR_TOKEN -g 123 -k "password" "api_key"
+gitlab-codesearch -u https://gitlab.example.com -t YOUR_TOKEN -g 123 -k "password" "api_key"
 ```
 
 ### 2. 按项目搜索
 
 搜索指定项目的 `master` 和 `main` 分支：
 ```bash
-python main.py -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -k "password" "api_key"
+gitlab-codesearch -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -k "password" "api_key"
 ```
 
 ### 3. 指定搜索分支
 搜索指定项目的自定义分支（默认 `master` 和 `main`）：
 ```bash
-python main.py -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -b feature-branch -k "password" "api_key"
+gitlab-codesearch -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -b feature-branch -k "password" "api_key"
 ```
 
 ## 🛠 参数说明
@@ -58,4 +60,19 @@ python main.py -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -b feature-bra
 
 2. 速率限制：如果遇到 API 限制，工具会自动休眠并重试。你也可以在 GitLab 管理后台调高搜索频率限制。
 ![image.png](./images/speed_limit.png)
-1. 并发调节：默认并发数为 10，如需扫描极大规模的 Group，请在 search.py 中调整 max_workers 参数。
+1. 并发调节：默认并发数为 10，如需扫描极大规模的 Group，请在 `src/gitlab_codesearch/search.py` 中调整 `max_workers` 参数。
+
+## 📁 项目结构
+
+```text
+src/gitlab_codesearch/
+├── cli.py       # 命令行参数和流程编排
+├── client.py    # GitLab API 请求、重试、分页
+├── search.py    # 项目/分组搜索与并发调度
+├── output.py    # 终端展示和文件导出
+└── models.py    # 数据模型
+tests/           # 自动化测试
+pyproject.toml   # 项目元数据、依赖和命令行入口
+```
+
+仍兼容旧命令：`python3 main.py ...`。

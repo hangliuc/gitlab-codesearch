@@ -2,3 +2,10 @@
 *.xlsx
 *.csv
 *.json
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
