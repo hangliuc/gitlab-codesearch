@@ -23,20 +23,20 @@ pip3 install -r requirements.txt
 ### 1. 按组搜索 (最常用)
 搜索指定分组（Group）及其所有子组下项目的 `master` 和 `main` 分支：
 ```bash
-python main.py -u [https://gitlab.example.com](https://gitlab.example.com) -t YOUR_TOKEN -g 123 -k "password" "api_key"
+python main.py -u https://gitlab.example.com -t YOUR_TOKEN -g 123 -k "password" "api_key"
 ```
 
 ### 2. 按项目搜索
 
 搜索指定项目的 `master` 和 `main` 分支：
 ```bash
-python main.py -u [https://gitlab.example.com](https://gitlab.example.com) -t YOUR_TOKEN -p 456 -k "password" "api_key"
+python main.py -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -k "password" "api_key"
 ```
 
 ### 3. 指定搜索分支
 搜索指定项目的自定义分支（默认 `master` 和 `main`）：
 ```bash
-python main.py -u [https://gitlab.example.com](https://gitlab.example.com) -t YOUR_TOKEN -p 456 -b feature-branch -k "password" "api_key"
+python main.py -u https://gitlab.example.com -t YOUR_TOKEN -p 456 -b feature-branch -k "password" "api_key"
 ```
 
 ## 🛠 参数说明

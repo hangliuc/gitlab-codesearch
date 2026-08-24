@@ -1,4 +1,5 @@
 import requests
+from urllib.parse import urlparse
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -19,11 +20,31 @@ class SearchResult:
 
 class GitLabSearchTool:
     def __init__(self, gitlab_url: str, token: str, branch: str = 'master', verbose: bool = False):
-        self.base_url = f"{gitlab_url.rstrip('/')}/api/v4"
+        self.base_url = f"{self._normalize_gitlab_url(gitlab_url)}/api/v4"
         self.headers = {"PRIVATE-TOKEN": token}
         self.branch = branch
         self.verbose = verbose
         self.project_cache = {}
+
+    @staticmethod
+    def _normalize_gitlab_url(gitlab_url: str) -> str:
+        """Return an absolute GitLab base URL, defaulting bare hosts to HTTPS."""
+        value = gitlab_url.strip().rstrip('/')
+        if not value:
+            raise ValueError("GitLab URL 不能为空")
+
+        if "://" not in value:
+            value = f"https://{value}"
+
+        parsed = urlparse(value)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError(
+                "GitLab URL 必须是有效地址，例如 https://git.ushareit.me"
+            )
+        if parsed.query or parsed.fragment:
+            raise ValueError("GitLab URL 不应包含查询参数或锚点")
+
+        return value
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10),
            retry=retry_if_exception_type(requests.exceptions.RequestException))
