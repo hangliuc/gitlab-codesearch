@@ -15,3 +15,27 @@ class GroupSearchTests(unittest.TestCase):
 
         self.assertEqual(search.call_count, 4)
 
+
+class ProjectSearchTests(unittest.TestCase):
+    def test_project_search_uses_line_containing_match_in_gitlab_snippet(self):
+        tool = GitLabSearchTool("https://git.ushareit.me", "token", branch="master")
+        item = {
+            "path": "Dockerfile",
+            "startline": 9,
+            "data": "cd build && make install\n\nFROM example/image",
+        }
+        project = {
+            "id": 1,
+            "name": "dpa-lite-mixer",
+            "web_url": "https://git.ushareit.me/sprs-ads/ecom-dpa/dpa-lite-mixer",
+        }
+        with patch.object(tool, "make_request", return_value=[item]), patch.object(
+            tool, "get_project_info", return_value=project
+        ):
+            results = tool.search_in_project(1, "example")
+
+        self.assertEqual(results[0].line_number, 11)
+        self.assertEqual(
+            results[0].url,
+            "https://git.ushareit.me/sprs-ads/ecom-dpa/dpa-lite-mixer/-/blob/master/Dockerfile#L11",
+        )

@@ -36,11 +36,11 @@ class GitLabSearchTool(GitLabClient):
                     branch=self.branch,
                     project_path=project["web_url"],
                     file_path=item["path"],
-                    line_number=item["startline"] + 1,
+                    line_number=self._matched_line_number(item, keyword),
                     line_content=item["data"].strip(),
                     url=(
                         f"{project['web_url']}/-/blob/{self.branch}/"
-                        f"{item['path']}#L{item['startline'] + 1}"
+                        f"{item['path']}#L{self._matched_line_number(item, keyword)}"
                     ),
                 )
                 for item in items
@@ -49,6 +49,17 @@ class GitLabSearchTool(GitLabClient):
             if self.verbose:
                 print(f"项目 {project_id} 搜索失败: {exc}")
             return []
+
+    @staticmethod
+    def _matched_line_number(item: dict, keyword: str) -> int:
+        """Return the one-based line containing a match in a GitLab search snippet."""
+        # startline is the one-based line where GitLab's returned snippet begins.
+        start_line = item["startline"]
+        normalized_keyword = keyword.casefold()
+        for offset, line in enumerate(item.get("data", "").splitlines()):
+            if normalized_keyword in line.casefold():
+                return start_line + offset
+        return start_line
 
     def search_in_group(self, group_id: int, keywords: List[str]) -> List[SearchResult]:
         """并发搜索分组下所有项目。"""
@@ -93,4 +104,3 @@ class GitLabSearchTool(GitLabClient):
                     finally:
                         progress.update(task_id, advance=1)
         return all_results
-
